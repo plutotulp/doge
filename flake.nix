@@ -25,7 +25,6 @@
       in
       {
         formatter = pkgs.nixfmt-rfc-style;
-        packages.default = pkgs.hello;
       }
     );
 }
