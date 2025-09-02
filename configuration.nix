@@ -1,17 +1,18 @@
 { config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      ./hardware-configuration.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    ./hardware-configuration.nix
+  ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  boot.initrd.luks.devices."luks-500c0585-6729-47d0-a51f-4e8a16d7c68b".device = "/dev/disk/by-uuid/500c0585-6729-47d0-a51f-4e8a16d7c68b";
+  boot.initrd.luks.devices."luks-500c0585-6729-47d0-a51f-4e8a16d7c68b".device =
+    "/dev/disk/by-uuid/500c0585-6729-47d0-a51f-4e8a16d7c68b";
   networking.hostName = "doge"; # Define your hostname.
 
   networking.networkmanager.enable = true;
@@ -50,7 +51,10 @@
   users.users.erlend = {
     isNormalUser = true;
     description = "erlend";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
   programs.firefox.enable = true;
