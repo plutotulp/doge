@@ -25,6 +25,7 @@
       in
       {
         formatter = pkgs.nixfmt-rfc-style;
+        checks.mordi = pkgs.hello;
       }
     );
 }
