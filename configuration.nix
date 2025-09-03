@@ -67,7 +67,7 @@
 
   environment.systemPackages = with pkgs; [
     vim
-    (emacs.pkgs.withPackages (p: [p.magit p.nix-mode]))
+    emacs-and-tools
     git
     jujutsu
     gnome-tweaks

@@ -11,9 +11,15 @@
       flake-utils,
     }:
     {
+      overlays.emacs-and-tools = final: super:
+        let emacs-and-tools =
+              final.callPackage ./pkgs/emacs-and-tools {};
+        in { inherit emacs-and-tools; };
+        
       nixosConfigurations.doge = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
+          { config.nixpkgs.overlays = [ self.overlays.emacs-and-tools ]; }
           ./configuration.nix
         ];
       };
