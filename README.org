@@ -1,0 +1,2 @@
+* doge Nix flake
+Configuration for my temporary laptop for Nixcon 2025.
