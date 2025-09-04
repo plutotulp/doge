@@ -1,6 +1,10 @@
 {
   inputs = {
     nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixos-25.05";
+    emacs-and-tools = {
+      url = "git+https://github.com/plutotulp/emacs-and-tools.git?shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -8,13 +12,13 @@
     {
       self,
       nixpkgs,
+      emacs-and-tools,
       flake-utils,
     }:
     {
-      overlays.emacs-and-tools = final: super:
-        let emacs-and-tools =
-              final.callPackage ./pkgs/emacs-and-tools {};
-        in { inherit emacs-and-tools; };
+      inherit nixpkgs;
+      
+      overlays.emacs-and-tools = emacs-and-tools.overlays.emacs-and-tools;
         
       nixosConfigurations.doge = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
@@ -27,11 +31,17 @@
     // flake-utils.lib.eachDefaultSystem (
       system:
       let
-        pkgs = nixpkgs.legacyPackages."${system}";
+        pkgs = import nixpkgs {
+          inherit system;
+          overlays = nixpkgs.lib.mapAttrsToList (_name: value: value) self.overlays;
+        };
       in
       {
         formatter = pkgs.nixfmt-rfc-style;
         checks.mordi = pkgs.hello;
+        packages = {
+          inherit (pkgs) emacs-and-tools;
+        };
       }
     );
 }
