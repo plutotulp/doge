@@ -59,6 +59,8 @@
 
   programs.firefox.enable = true;
 
+  programs.emacs-and-tools.enable = true;
+
   nixpkgs.config.allowUnfree = true;
 
   nix.extraOptions = ''
@@ -67,7 +69,6 @@
 
   environment.systemPackages = with pkgs; [
     vim
-    emacs-and-tools
     git
     jujutsu
     gnome-tweaks

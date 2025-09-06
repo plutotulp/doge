@@ -8,10 +8,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1757142834,
-        "narHash": "sha256-+a90BsIiIShv4epIKFET4D/q0/cHinlETnEYT9GaeyA=",
+        "lastModified": 1757145579,
+        "narHash": "sha256-fKPpAGT07zpk2nmhWOYqhdPQOdtrq5ykjnMTshDR0dk=",
         "ref": "refs/heads/main",
-        "rev": "251c5a5c39c9bfbfe751fb80396b6b98be8ad69f",
+        "rev": "7339e06bde95b700313005d7f68c078775a5274c",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/plutotulp/emacs-and-tools.git"

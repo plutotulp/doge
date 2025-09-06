@@ -1,3 +1,4 @@
+
 {
   inputs = {
     nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixos-25.05";
@@ -17,13 +18,13 @@
     }:
     {
       inherit nixpkgs;
-      
-      overlays.emacs-and-tools = emacs-and-tools.overlays.emacs-and-tools;
-        
+
+      overlays.emacs-and-tools = emacs-and-tools.overlays.default;
+
       nixosConfigurations.doge = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-          { config.nixpkgs.overlays = [ self.overlays.emacs-and-tools ]; }
+          emacs-and-tools.nixosModules.default
           ./configuration.nix
         ];
       };
@@ -33,7 +34,7 @@
       let
         pkgs = import nixpkgs {
           inherit system;
-          overlays = nixpkgs.lib.mapAttrsToList (_name: value: value) self.overlays;
+          overlays = builtins.attrValues self.overlays;
         };
       in
       {
